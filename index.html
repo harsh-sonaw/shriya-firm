@@ -128,6 +128,21 @@ nav a.on{text-decoration:underline;text-underline-offset:5px;color:var(--mango)}
 .fm .ok{display:none;padding:.8rem 1.2rem;border-radius:18px;background:rgba(240,165,58,.25);border:1px solid rgba(240,165,58,.6);font-size:.95rem}
 .fm .ok.show{display:block}
 .fm button:disabled{opacity:.6;cursor:wait}
+/* Lightbox gallery */
+.card{cursor:pointer;transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card:hover .ph:after{content:"पाहा · View";position:absolute;inset:0;display:grid;place-items:center;background:rgba(26,20,32,.45);color:#fff;font:600 1rem 'Mukta',sans-serif;border-radius:inherit;z-index:2}
+#lb{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:rgba(26,20,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#lb.on{display:flex}
+#lb .lbt{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.4rem;color:var(--sand)}
+#lb .lbt h3{font-size:1.3rem}
+#lb .lbt button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:1.2rem}
+#lb .lbc{flex:1;display:flex;align-items:center;justify-content:center;gap:1rem;padding:0 .6rem 1rem;min-height:0}
+#lb img{max-width:min(1100px,92%);max-height:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain}
+#lb .lbn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:1.4rem;flex:0 0 auto}
+#lb .lbn:hover{background:rgba(255,255,255,.3)}
+#lb .lbd{text-align:center;padding:.5rem 1rem 1.4rem;font-size:.95rem;opacity:.85}
+@media(max-width:620px){#lb .lbc{gap:.4rem}#lb .lbn{width:40px;height:40px}}
 .hides{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 footer{padding:2rem 0;text-align:center;font-size:.9rem;opacity:.7}
 
@@ -208,7 +223,7 @@ footer{padding:2rem 0;text-align:center;font-size:.9rem;opacity:.7}
     <div>
       <h2>चला, बोलूया.</h2>
       <p class="pt">Share a few details and we will reply on WhatsApp.</p>
-      <div class="ln"><a class="glass" data-f="phone" href="#">+91 00000 00000</a><a class="glass" data-f="email" href="#">hello@example.com</a><span class="glass" data-f="city">Mumbai</span></div>
+      <div class="ln"><a class="glass" data-f="phone" href="#">+91 92844 15260</a><a class="glass" data-f="email" href="#">Shriya@gmail.com</a><span class="glass" data-f="city">Mumbai</span></div>
     </div>
     <form class="fm glass" id="fm">
       <label>तुमचं नाव<input name="n" required autocomplete="name" placeholder="Your name"></label>
@@ -221,9 +236,16 @@ footer{padding:2rem 0;text-align:center;font-size:.9rem;opacity:.7}
 </section>
 <footer>© <span data-f="name">Firm Name</span> · महाराष्ट्र · <span id="yr"></span></footer>
 
+<!-- LIGHTBOX GALLERY -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Project gallery">
+  <div class="lbt"><h3 id="lbt2"></h3><button id="lbx" aria-label="Close">✕</button></div>
+  <div class="lbc"><button class="lbn" id="lbp" aria-label="Previous">←</button><img id="lbi" alt=""><button class="lbn" id="lbn" aria-label="Next">→</button></div>
+  <div class="lbd" id="lbd"></div>
+</div></footer>
+
 <script>
 /* EDIT HERE: firm details */
-const CFG={name:'Firm Name',phone:'+91 00000 00000',wa:'910000000000',email:'hello@example.com',city:'Mumbai'};
+const CFG={name:'Firm Name',phone:'+91 92844 15260',wa:'910000000000',email:'Shriya@gmail.com',city:'Mumbai'};
 document.querySelectorAll('[data-f]').forEach(e=>{const v=CFG[e.dataset.f];e.textContent=v;
   if(e.dataset.f=='phone')e.href='tel:'+v.replace(/\s/g,'');if(e.dataset.f=='email')e.href='mailto:'+v});
 document.title=CFG.name+' | Interior & Exterior Architecture';
@@ -297,6 +319,32 @@ rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();n
 /* Liquid glass: light follows the pointer */
 document.addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();
   g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')});
+
+/* Lightbox gallery: each project has its own photo set */
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||900)+'&q=75';
+const GAL=[
+ {t:'कोकम निवास · Villa, Ratnagiri',p:['1600585154340-be6161a56a0c','1580587771525-78b9dba3b914','1600210491892-03d54c0aaf87','1616486338812-3dadae4b4ace']},
+ {t:'सागर सदन · Beach house, Malvan',p:['1499793983690-e29da59ef1c2','1507525428034-b723cf961d3e','1540541338287-41700207dee6','1505118380757-91f5f5632de0']},
+ {t:'वाडा पुनरुज्जीवन · Sindhudurg',p:['1600607687939-ce8a6c25118c','1583608205776-bfd35f0d9f83','1524230572899-a752b3835840','1494526585095-c41746248156']},
+ {t:'अंगण कॅफे · Alibag',p:['1453614512568-c4024d13c247','1521017432531-fbd92d768814','1445116572660-236099ec97a0','1600047509807-ba8f99d2cdde']},
+ {t:'स्टुडिओ लॉफ्ट · Mumbai',p:['1502672260266-1c1ef2d93688','1522708323590-d24dbb6b0267','1556228453-efd6c1ff04f6','1600607686527-6fb886090705']},
+ {t:'नारळी बाग · Farmhouse, Guhagar',p:['1568605114967-8130f3a36994','1416879595882-3373a0480b5b','1500382017468-9049fed747ef','1600210491369-e753d80a41f3']}
+];
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbT=document.getElementById('lbt2'),lbD=document.getElementById('lbd');
+let gi=0,pi=0;
+function show(){lbi.src=U(GAL[gi].p[pi],1100);lbi.alt=GAL[gi].t+' – photo '+(pi+1);lbD.textContent=(pi+1)+' / '+GAL[gi].p.length}
+function openG(i){gi=i;pi=0;lbT.textContent=GAL[i].t;show();lb.classList.add('on');document.body.style.overflow='hidden'}
+function closeG(){lb.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach((c,i)=>{c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','पाहा · View gallery: '+GAL[i].t);
+  c.addEventListener('click',()=>openG(i));
+  c.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openG(i)}})});
+document.getElementById('lbx').onclick=closeG;
+document.getElementById('lbp').onclick=()=>{pi=(pi-1+GAL[gi].p.length)%GAL[gi].p.length;show()};
+document.getElementById('lbn').onclick=()=>{pi=(pi+1)%GAL[gi].p.length;show()};
+lb.addEventListener('click',e=>{if(e.target===lb)closeG()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key=='Escape')closeG();if(e.key=='ArrowLeft')document.getElementById('lbp').click();if(e.key=='ArrowRight')document.getElementById('lbn').click()});
+let tx=0;lb.addEventListener('pointerdown',e=>tx=e.clientX);lb.addEventListener('pointerup',e=>{if(Math.abs(e.clientX-tx)>60)document.getElementById(e.clientX<tx?'lbn':'lbp').click()});
 </script>
 </body>
 </html>
