@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firm Name | Interior &amp; Exterior Architecture</title>
+<meta name="description" content="Interior and exterior architecture rooted in the Konkan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1420;--kokum:#3B1634;--sea:#0E4A57;--mango:#F0A53A;--lat:#B24A2C;--sand:#EADBC0;--paper:#F6ECD7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+[id]{scroll-margin-top:86px}
+body{background:var(--ink);color:var(--sand);font:400 1.05rem/1.7 'Mukta','Noto Sans Devanagari',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',Georgia,serif;font-weight:400;line-height:1.2}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mango);outline-offset:3px}
+.wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:99px;border:1px solid rgba(255,255,255,.4);text-decoration:none;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px rgba(0,0,0,.25)}
+.btn.fill{background:linear-gradient(135deg,rgba(255,205,120,.95),rgba(240,165,58,.55));border-color:rgba(255,230,180,.7);color:var(--ink);font-weight:600}
+
+/* Liquid glass */
+.glass{--mx:25%;--my:0%;background:radial-gradient(220px 160px at var(--mx) var(--my),rgba(255,255,255,.4),transparent 65%),linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 60%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(20px) saturate(200%) brightness(1.08);backdrop-filter:blur(20px) saturate(200%) brightness(1.08);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 22px rgba(255,255,255,.08),0 18px 50px rgba(0,0,0,.35)}
+nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.4rem;padding:.55rem 1.3rem;border-radius:99px;white-space:nowrap}
+nav b{font:400 1.1rem 'Tiro Devanagari Marathi',serif}
+nav a{text-decoration:none;font-size:.95rem;opacity:.9}
+nav a.on{color:var(--mango)}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+nav .mv{display:none}
+nav.active .mv{display:block}
+#burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:1.1rem;line-height:1}
+@media(max-width:760px){#burger{display:block}nav{gap:.6rem;padding:.5rem .7rem}}
+nav.active{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 1.4rem);border-radius:28px}
+nav a.on{text-decoration:underline;text-underline-offset:5px;color:var(--mango)}
+
+/* Silk page */
+.hero{position:relative;min-height:100svh;display:grid;align-content:end;padding:8rem 0 5rem;overflow:hidden}
+#silk{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,32,.55),transparent 35%,rgba(26,20,32,.6))}
+.hero .wrap{position:relative;z-index:2}
+.hero p.k{font-size:1.15rem;color:var(--mango);margin-bottom:.6rem}
+.hero h1{font-size:clamp(2.7rem,9vw,7rem);max-width:12ch;text-wrap:balance}
+.hg{display:inline-block;max-width:32rem;margin-top:1.4rem;padding:1.4rem 1.6rem;border-radius:30px}
+.hero p.s{margin:0 0 1.2rem;font-size:1.1rem}
+.hero .btn+.btn{margin-left:.6rem}
+
+/* Photo rail */
+.work{background:var(--sand);color:var(--ink);padding:6rem 0 5rem}
+.work h2,.sun h2,.bkS h2{font-size:clamp(2rem,5vw,3.4rem)}
+.work h2 small,.bkS h2 small{display:block;font:400 1rem 'Mukta',sans-serif;opacity:.7;margin-top:.3rem}
+.rail{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.5rem max(1.5rem,(100vw - 1100px)/2) 2rem;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.ph img.err{display:none}
+.ph .pf{position:absolute;inset:0;display:grid;place-items:center;font-family:'Tiro Devanagari Marathi',serif;font-size:3.2rem;color:rgba(255,255,255,.28)}
+.ph{position:relative}
+.ph img{position:relative}
+.card{position:relative;flex:0 0 clamp(230px,26vw,320px);scroll-snap-align:center;user-select:none}
+.card:nth-child(even){margin-top:3rem}
+.ph{aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;background:radial-gradient(circle at 50% 28%,var(--a),transparent 52%),linear-gradient(180deg,var(--b),var(--c))}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:10px;right:10px;bottom:10px;padding:.7rem 1.1rem;border-radius:24px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.card h3{font-size:1.2rem}
+.card p{font-size:.9rem;opacity:.9}
+.rbtn{display:flex;gap:.6rem;justify-content:flex-end}
+.rbtn button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(26,20,32,.75),rgba(26,20,32,.45));color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);font-size:1.2rem}
+.rbtn button:hover{background:var(--ink)}
+
+/* Sunset scroll */
+.sun{height:320vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.sky{position:absolute;inset:0}
+.s1{background:linear-gradient(#2F7F8F,#8CC3C4)}
+.s2{background:linear-gradient(#E8893A,#F4B860 55%,#F07A5A);opacity:0}
+.s3{background:linear-gradient(#1A1420,#3B1634 55%,#B24A2C);opacity:0}
+.orb{position:absolute;left:68%;top:0;width:24vmin;height:24vmin;border-radius:50%;background:radial-gradient(circle,#FFF3C4,var(--mango) 60%);box-shadow:0 0 90px 40px rgba(240,165,58,.55)}
+.sea{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(14,74,87,.85),#0b2f3a);box-shadow:0 -2px 30px rgba(255,200,120,.45)}
+.svcs{position:relative;z-index:2;height:100%;display:grid;align-content:center}
+.sv{grid-area:1/1;max-width:30rem;padding:2rem 2.2rem;border-radius:34px;opacity:0;transform:translateY(24px);transition:.7s;pointer-events:none}
+.sv.on{opacity:1;transform:none;pointer-events:auto}
+.sv h3{font-size:clamp(2rem,6vw,3.6rem);text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.sv em{display:block;font-style:normal;margin:.2rem 0 1rem;opacity:.85}
+.sv p{text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.svcs h2{grid-area:1/1;align-self:start;justify-self:start;margin-top:6.5rem;padding:.35rem 1.2rem;border-radius:99px;font-size:1.1rem}
+
+/* Book flip */
+.bkS{position:relative;background:radial-gradient(120% 90% at 50% 0,#14606f,var(--sea) 40%,var(--ink));padding:6rem 0;overflow:hidden}
+.bkS .wrap{position:relative}
+.bo{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75;animation:dr 16s ease-in-out infinite alternate}
+.bk{position:relative;display:flex;flex-direction:column;align-items:center;gap:2rem;width:min(1000px,100% - 1.5rem);margin:3rem auto 0;padding:2.5rem .5rem 2rem;border-radius:40px}
+.book{--w:min(290px,43vw);position:relative;width:calc(var(--w)*2);height:calc(var(--w)*1.38);perspective:2200px;transition:transform 1s;color:var(--ink)}
+.book[data-s=closed]{transform:translateX(calc(var(--w)*-.5))}
+.book[data-s=end]{transform:translateX(calc(var(--w)*.5))}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,0,.2,1);cursor:pointer}
+.leaf.f{transform:rotateY(-180deg)}
+.pg{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;padding:1.3rem 1.1rem;font-size:clamp(.72rem,1.55vw,.95rem);line-height:1.5;border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 14%),var(--paper);box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:center}
+.pg.b{transform:rotateY(180deg);border-radius:8px 2px 2px 8px;background:linear-gradient(270deg,rgba(0,0,0,.2),transparent 14%),var(--paper)}
+.pg h3{font-size:1.5em;margin:.3rem 0 .5rem}
+.pg .n{font:600 .8em 'Mukta',sans-serif;color:var(--lat)}
+.pg.cv{background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 14%),var(--kokum);color:var(--mango);text-align:center;border:1px solid rgba(240,165,58,.5);outline:6px solid var(--kokum);outline-offset:-14px}
+.pg.cv.b{background:linear-gradient(270deg,rgba(0,0,0,.3),transparent 14%),var(--kokum)}
+.pg .btn{align-self:flex-start;margin-top:.8rem;padding:.4rem 1rem;font-size:.9em;background:rgba(59,22,52,.08);border-color:var(--kokum);box-shadow:none}
+.bkc{display:flex;gap:.8rem}
+.bkc button{padding:.55rem 1.3rem;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.bkc button:hover{background:rgba(255,255,255,.32)}
+
+/* Contact: liquid glass over drifting colour */
+.contact{position:relative;padding:7rem 0;overflow:hidden;background:var(--kokum)}
+.blob{position:absolute;border-radius:50%;filter:blur(30px);animation:dr 16s ease-in-out infinite alternate}
+.blob:nth-child(1){width:44vmax;height:44vmax;background:var(--lat);left:-10%;top:-20%}
+.blob:nth-child(2){width:38vmax;height:38vmax;background:var(--mango);right:-8%;top:10%;animation-delay:-5s;opacity:.85}
+.blob:nth-child(3){width:34vmax;height:34vmax;background:var(--sea);left:30%;bottom:-25%;animation-delay:-9s}
+@keyframes dr{to{transform:translate(8vw,6vh) scale(1.15)}}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem)}
+.contact .pt{margin-top:1.2rem;max-width:30ch}
+.contact .ln{margin-top:1.5rem;display:grid;gap:.6rem;justify-items:start}
+.ln .glass{padding:.4rem 1.3rem;border-radius:99px;text-decoration:none}
+.fm{padding:2.2rem;border-radius:36px;display:grid;gap:1rem}
+.fm label{display:grid;gap:.3rem;font-size:.9rem}
+.fm input,.fm select,.fm textarea{font:inherit;color:#fff;padding:.7rem 1rem;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);box-shadow:inset 0 2px 8px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);width:100%}
+.fm select option{color:var(--ink)}
+.fm ::placeholder{color:rgba(255,255,255,.65)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.fm .ok{display:none;padding:.8rem 1.2rem;border-radius:18px;background:rgba(240,165,58,.25);border:1px solid rgba(240,165,58,.6);font-size:.95rem}
+.fm .ok.show{display:block}
+.fm button:disabled{opacity:.6;cursor:wait}
+.hides{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{padding:2rem 0;text-align:center;font-size:.9rem;opacity:.7}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blob,.bo{animation:none}.leaf,.book,.sv{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="glass" aria-label="Main">
+  <b data-f="name">Firm Name</b>
+  <a href="#work">प्रकल्प</a><a href="#approach">सेवा</a><a href="#process">प्रक्रिया</a><a href="#contact">संपर्क</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- SILK PAGE -->
+<header class="hero">
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="k">नमस्कार · कोकणच्या मातीतून</p>
+    <h1>तुमचं घर, तुमची गोष्ट.</h1>
+    <div class="glass hg"><p class="s">Interior and exterior architecture, designed around the way you live.</p>
+    <a class="btn fill" href="#work">प्रकल्प पहा</a><a class="btn" href="#contact">भेट ठरवा</a></div>
+  </div>
+</header>
+
+<!-- PHOTO RAIL -->
+<section class="work" id="work">
+  <div class="wrap"><h2>निवडक प्रकल्प<small>Selected work</small></h2></div>
+  <!-- Replace each .ph gradient with: <img src="photo.jpg" alt="..."> -->
+  <div class="rail" id="rail" tabindex="0" aria-label="Project photos">
+    <article class="card"><div class="ph" style="--a:#F0A53A;--b:#B24A2C;--c:#3B1634"><span class="pf" aria-hidden="true">को</span><img src="photos/kokam-nivas.jpg" alt="कोकम निवास – Villa, Ratnagiri" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>कोकम निवास</h3><p>Villa, Ratnagiri</p></div></article>
+    <article class="card"><div class="ph" style="--a:#8CC3C4;--b:#0E4A57;--c:#1A1420"><span class="pf" aria-hidden="true">सा</span><img src="photos/sagar-sadan.jpg" alt="सागर सदन – Beach house, Malvan" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>सागर सदन</h3><p>Beach house, Malvan</p></div></article>
+    <article class="card"><div class="ph" style="--a:#F4B860;--b:#8a3a22;--c:#3B1634"><span class="pf" aria-hidden="true">वा</span><img src="photos/wada-revival.jpg" alt="वाडा पुनरुज्जीवन – Ancestral wada, Sindhudurg" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>वाडा पुनरुज्जीवन</h3><p>Ancestral wada, Sindhudurg</p></div></article>
+    <article class="card"><div class="ph" style="--a:#EADBC0;--b:#5b6b4a;--c:#1f2d22"><span class="pf" aria-hidden="true">अं</span><img src="photos/angan-cafe.jpg" alt="अंगण कॅफे – Courtyard café, Alibag" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>अंगण कॅफे</h3><p>Courtyard café, Alibag</p></div></article>
+    <article class="card"><div class="ph" style="--a:#F0A53A;--b:#3B1634;--c:#1A1420"><span class="pf" aria-hidden="true">स्टु</span><img src="photos/studio-loft.jpg" alt="स्टुडिओ लॉफ्ट – Apartment interior, Mumbai" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>स्टुडिओ लॉफ्ट</h3><p>Apartment interior, Mumbai</p></div></article>
+    <article class="card"><div class="ph" style="--a:#fff3c4;--b:#B24A2C;--c:#0E4A57"><span class="pf" aria-hidden="true">ना</span><img src="photos/narali-bag.jpg" alt="नारळी बाग – Farmhouse, Guhagar" loading="lazy" onerror="this.classList.add('err')"></div><div class="cap glass"><h3>नारळी बाग</h3><p>Farmhouse, Guhagar</p></div></article>
+  </div>
+  <div class="wrap rbtn"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div>
+</section>
+
+<!-- SUNSET SCROLL -->
+<section class="sun" id="approach">
+  <div class="stage">
+    <div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div>
+    <div class="orb" id="orb"></div><div class="sea"></div>
+    <div class="wrap svcs">
+      <h2 class="glass">आम्ही काय करतो</h2>
+      <div class="sv glass on"><h3>अंतर्गत रचना</h3><em>Interior design</em><p>Rooms planned around how your family lives: light, storage, materials and the small corners that make a house feel like yours.</p></div>
+      <div class="sv glass"><h3>बाह्य रचना</h3><em>Exterior and landscape</em><p>Facades, verandas, courtyards and gardens built for the Konkan climate: monsoon rain, salt air and strong sun.</p></div>
+      <div class="sv glass"><h3>जुन्याला नवं रूप</h3><em>Renovation and wada revival</em><p>Old homes restored for today, with their character and craft kept intact.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK FLIP -->
+<section class="bkS" id="process">
+  <i class="bo" style="width:260px;height:260px;background:var(--mango);left:10%;top:38%"></i><i class="bo" style="width:300px;height:300px;background:var(--lat);right:8%;bottom:6%;animation-delay:-6s"></i>
+  <div class="wrap"><h2>आमची प्रक्रिया<small>How we work. Tap the book or use the buttons to turn the page.</small></h2></div>
+  <div class="bk glass">
+    <div class="book" id="book" data-s="closed">
+      <div class="leaf"><div class="pg cv"><h3 data-f="name">Firm Name</h3><p>आमची गोष्ट<br>Our process</p></div>
+        <div class="pg b"><h3>घर म्हणजे फक्त भिंती नाहीत.</h3><p>A home is more than walls. It is how your day feels from morning to night.</p></div></div>
+      <div class="leaf"><div class="pg"><span class="n">पायरी 1</span><h3>भेट</h3><p>We meet, visit the site and listen to how you live.</p></div>
+        <div class="pg b"><span class="n">पायरी 2</span><h3>संकल्पना</h3><p>Sketches, material boards and a 3D walkthrough before anything is built.</p></div></div>
+      <div class="leaf"><div class="pg"><span class="n">पायरी 3</span><h3>उभारणी</h3><p>Detailed drawings, local craftspeople and regular site visits.</p></div>
+        <div class="pg b"><span class="n">पायरी 4</span><h3>हस्तांतरण</h3><p>A finished home, with every detail explained to you.</p></div></div>
+      <div class="leaf"><div class="pg"><h3>तुमची गोष्ट सुरू करूया</h3><p>Tell us about your home.</p><a class="btn" href="#contact">संपर्क करा</a></div>
+        <div class="pg cv b"><h3 data-f="name">Firm Name</h3><p>धन्यवाद</p></div></div>
+    </div>
+    <div class="bkc"><button id="bp">← मागे</button><button id="bn">पुढे →</button></div>
+  </div>
+</section>
+
+<!-- LIQUID GLASS -->
+<section class="contact" id="contact">
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div>
+  <div class="wrap">
+    <div>
+      <h2>चला, बोलूया.</h2>
+      <p class="pt">Share a few details and we will reply on WhatsApp.</p>
+      <div class="ln"><a class="glass" data-f="phone" href="#">+91 00000 00000</a><a class="glass" data-f="email" href="#">hello@example.com</a><span class="glass" data-f="city">Mumbai</span></div>
+    </div>
+    <form class="fm glass" id="fm">
+      <label>तुमचं नाव<input name="n" required autocomplete="name" placeholder="Your name"></label>
+      <label>फोन नंबर<input name="p" type="tel" required autocomplete="tel" placeholder="+91"></label>
+      <label>प्रकल्प प्रकार<select name="t"><option>अंतर्गत रचना (Interior)</option><option>बाह्य रचना (Exterior)</option><option>नूतनीकरण (Renovation)</option></select></label>
+      <label>थोडक्यात सांगा<textarea name="m" rows="3" placeholder="Location, size, budget, timeline"></textarea></label>
+      <button class="btn fill">WhatsApp वर पाठवा</button>
+    </form>
+  </div>
+</section>
+<footer>© <span data-f="name">Firm Name</span> · महाराष्ट्र · <span id="yr"></span></footer>
+
+<script>
+/* EDIT HERE: firm details */
+const CFG={name:'Firm Name',phone:'+91 00000 00000',wa:'910000000000',email:'hello@example.com',city:'Mumbai'};
+document.querySelectorAll('[data-f]').forEach(e=>{const v=CFG[e.dataset.f];e.textContent=v;
+  if(e.dataset.f=='phone')e.href='tel:'+v.replace(/\s/g,'');if(e.dataset.f=='email')e.href='mailto:'+v});
+document.title=CFG.name+' | Interior & Exterior Architecture';
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Mobile menu + active nav link */
+const nav=document.querySelector('nav'),burger=document.getElementById('burger');
+burger.onclick=()=>{const on=nav.classList.toggle('active');burger.textContent=on?'✕':'☰';burger.setAttribute('aria-expanded',on)};
+nav.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('active');burger.textContent='☰';burger.setAttribute('aria-expanded','false')}));
+const secs=['work','approach','process','contact'].map(id=>document.getElementById(id));
+const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);
+  navLinks.forEach((a,j)=>a.classList.toggle('on',j==i))}})},{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>io.observe(s));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Silk: layered sine ribbons, half resolution */
+const cv=document.getElementById('silk'),cx=cv.getContext('2d');let W,H,t=0;
+const bands=[['#0E4A57',.55],['#3B1634',.7],['#F0A53A',.22],['#B24A2C',.38],['#14606f',.4],['#F0A53A',.16]];
+function size(){W=cv.width=cv.offsetWidth>>1;H=cv.height=cv.offsetHeight>>1}
+function silk(){cx.globalCompositeOperation='source-over';cx.fillStyle='#1A1420';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  bands.forEach(([c,a],i)=>{const g=cx.createLinearGradient(0,H*.25,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,c);g.addColorStop(1,'rgba(0,0,0,0)');
+    const y=x=>H*(.3+.09*i)+Math.sin(x*.004*(1+i*.3)+t*(.6+i*.15)+i*2)*H*.13+Math.sin(x*.011+t*.4+i)*H*.035;
+    cx.beginPath();cx.moveTo(0,y(0));for(let x=6;x<=W;x+=6)cx.lineTo(x,y(x));
+    cx.strokeStyle='rgba(255,236,200,.16)';cx.lineWidth=1.2;cx.stroke();
+    cx.lineTo(W,H);cx.lineTo(0,H);cx.globalAlpha=a;cx.fillStyle=g;cx.fill();cx.globalAlpha=1});
+  t+=.012;if(!still)requestAnimationFrame(silk)}
+size();addEventListener('resize',()=>{size();if(still)silk()});silk();
+
+/* Photo rail: drag + buttons */
+const rail=document.getElementById('rail');let dn=0,sx=0,sl=0,mv=0;
+rail.onpointerdown=e=>{dn=1;mv=0;sx=e.clientX;sl=rail.scrollLeft};
+rail.onpointermove=e=>{if(!dn)return;const d=e.clientX-sx;if(Math.abs(d)>4){mv=1;rail.classList.add('drag');rail.scrollLeft=sl-d}};
+addEventListener('pointerup',()=>{dn=0;rail.classList.remove('drag')});
+const step=()=>rail.querySelector('.card').offsetWidth+22;
+pv.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+
+/* Sunset scroll */
+const sun=document.getElementById('approach'),s2=sun.querySelector('.s2'),s3=sun.querySelector('.s3'),orb=document.getElementById('orb'),sv=[...sun.querySelectorAll('.sv')];
+const cl=v=>Math.min(1,Math.max(0,v));
+function sunset(){const r=sun.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
+  s2.style.opacity=cl(1-Math.abs(p-.5)*2.4);s3.style.opacity=cl((p-.45)*2.2);
+  orb.style.top=(10+p*58)+'%';
+  const k=Math.min(2,Math.floor(p*3));sv.forEach((e,i)=>e.classList.toggle('on',i==k))}
+addEventListener('scroll',sunset,{passive:true});addEventListener('resize',sunset);sunset();
+
+/* Book flip */
+const lv=[...document.querySelectorAll('.leaf')],bk=document.getElementById('book');let n=0;
+function flip(k){n=Math.max(0,Math.min(lv.length,k));
+  lv.forEach((l,i)=>{l.classList.toggle('f',i<n);l.style.zIndex=i<n?i+1:lv.length-i});
+  bk.dataset.s=n==0?'closed':n==lv.length?'end':'open'}
+lv.forEach((l,i)=>l.addEventListener('click',e=>{if(e.target.closest('a'))return;flip(l.classList.contains('f')?i:i+1)}));
+bp.onclick=()=>flip(n-1);bn.onclick=()=>flip(n+1);flip(0);
+
+/* Contact: open WhatsApp with the message */
+const ok=document.createElement('div');ok.className='ok';fm.appendChild(ok);
+fm.onsubmit=e=>{e.preventDefault();
+  ok.classList.remove('show');
+  const d=new FormData(fm),name=d.get('n').trim(),phone=d.get('p').trim();
+  if(!/^\+?[\d\s\-()]{8,15}$/.test(phone)){ok.textContent='कृपया वैध फोन नंबर टाका · Please enter a valid phone number.';ok.classList.add('show');fm.p.focus();return}
+  const btn=fm.querySelector('button');btn.disabled=true;btn.textContent='उघडत आहे…';
+  const m=`Namaskar, I am ${name} (${phone}). Project: ${d.get('t')}. ${d.get('m')||''}`;
+  const w=window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m),'_blank','noopener');
+  setTimeout(()=>{btn.disabled=false;btn.textContent='WhatsApp वर पाठवा';
+    ok.textContent=w?'धन्यवाद! WhatsApp उघडलं आहे — तिथे पाठवा. · WhatsApp opened — send your message there.':'Popup ब्लॉक झालं. हा नंबर वापरा: '+CFG.phone;
+    ok.classList.add('show')},400)};
+
+/* Rail keyboard support */
+rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();nx.click()}if(e.key=='ArrowLeft'){e.preventDefault();pv.click()}});
+
+/* Liquid glass: light follows the pointer */
+document.addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();
+  g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')});
+</script>
+</body>
+</html>
